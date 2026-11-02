@@ -1,0 +1,28 @@
+# Сборка
+make
+
+# Загрузка
+sudo insmod kernel_sync_demo.ko num_threads=8 iterations=5000 lock_type=0
+
+# Запуск (spinlock)
+echo 1 | sudo tee /sys/module/kernel_sync_demo/parameters/run
+
+# Результат / статистика
+cat /sys/module/kernel_sync_demo/parameters/result
+# counter=0 threads=8 iterations=5000 lock=spinlock ok
+cat /sys/module/kernel_sync_demo/parameters/stats
+# contention=317 total_wait_ns=142000 avg_wait_ns=447
+
+# Переключение на mutex
+echo 1 | sudo tee /sys/module/kernel_sync_demo/parameters/lock_type
+echo 1 | sudo tee /sys/module/kernel_sync_demo/parameters/run
+cat /sys/module/kernel_sync_demo/parameters/result
+
+# Переключение на semaphore
+echo 2 | sudo tee /sys/module/kernel_sync_demo/parameters/lock_type
+echo 1 | sudo tee /sys/module/kernel_sync_demo/parameters/run
+cat /sys/module/kernel_sync_demo/parameters/result
+
+# Сброс и выгрузка
+echo 1 | sudo tee /sys/module/kernel_sync_demo/parameters/reset
+sudo rmmod kernel_sync_demo
