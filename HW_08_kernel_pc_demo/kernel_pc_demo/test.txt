@@ -1,0 +1,26 @@
+Сборка и запуск:
+
+make
+sudo insmod kernel_pc_demo.ko fifo_size=64 num_events=500 interval_us=500 consumer_type=0
+
+Запуск первого теста:
+
+echo 1 | sudo tee /sys/module/kernel_pc_demo/parameters/run
+cat /sys/module/kernel_pc_demo/parameters/result
+cat /sys/module/kernel_pc_demo/parameters/stats
+
+Переключение на workqueue:
+
+echo 1 | sudo tee /sys/module/kernel_pc_demo/parameters/reset
+echo 1 | sudo tee /sys/module/kernel_pc_demo/parameters/consumer_type
+echo 1 | sudo tee /sys/module/kernel_pc_demo/parameters/run
+cat /sys/module/kernel_pc_demo/parameters/result
+cat /sys/module/kernel_pc_demo/parameters/stats
+
+Выгрузить модуль:
+
+sudo rmmod kernel_pc_demo
+
+Проверить, что модуль выгружен:
+
+lsmod | grep kernel_pc_demo
